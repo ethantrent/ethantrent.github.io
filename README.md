@@ -1,6 +1,22 @@
 # Ethan Trent’s portfolio
 
-Ethan’s personal website brings together product work, independent software, notes, and life outside work. This is the source repository for [ethantrent.github.io](https://ethantrent.github.io/). The separate [portfolio repository](https://github.com/ethantrent/portfolio) is an archived mirror. The creator website lives at [TrentET.com](https://trentet.com/).
+[Visit my portfolio](https://ethantrent.github.io/) for product case studies, independent software, and notes on what I learned building them. This repository contains the Next.js and TypeScript source for the site.
+
+## Explore the work
+
+- [BYU–Idaho Support Agent](https://ethantrent.github.io/projects/byui-chatbot/) follows the campus support prototype I built. I wrote the conversation flows and escalation rules. BYU–Idaho adapted the prototype for its institutional beta.
+- [U2](https://ethantrent.github.io/projects/u2/) describes how I worked directly with MadisonTek’s founder on requirements as U2’s sole developer. [AuditAI](https://ethantrent.github.io/projects/auditai/) covers a team effort where I supported discovery, coordination, and rollout.
+- [Cravyr](https://github.com/ethantrent/cravyr) and [ProfScore](https://github.com/ethantrent/ProfScore) have public source you can inspect. Cravyr pairs a mobile restaurant-discovery interface with an API. ProfScore brings professor-rating lookups into course registration.
+
+![BYU–Idaho institutional beta showing Financial Aid, Registration, and Live Agent options](public/artifacts/byui-support-agent-ui.png)
+
+*Opening screen of the university’s login-required beta. Students can choose a suggested question or ask for a live representative.*
+
+## Explore the implementation
+
+The [case-study data](src/data/case-studies.ts) records contributions, supporting material, and limits on the evidence. The [page templates](src/app) turn those records into a static site on GitHub Pages. An optional [portfolio assistant](workers/ask-ethan/README.md) runs separately. The [browser tests](tests/recruiter.spec.ts) exercise keyboard navigation, image viewing, and case studies with JavaScript disabled.
+
+The separate [portfolio repository](https://github.com/ethantrent/portfolio) is an archived mirror. My creator website lives at [TrentET.com](https://trentet.com/).
 
 ## Local development
 
