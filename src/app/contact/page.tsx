@@ -55,7 +55,7 @@ export default function ContactPage() {
         <ContactForm />
       </div>
 
-      <p className="mt-12 text-xs text-muted">
+      {process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID && <p className="mt-12 text-xs text-muted">
         Submissions are handled per the{" "}
         <Link
           href="/privacy/"
@@ -64,7 +64,7 @@ export default function ContactPage() {
           privacy notice
         </Link>
         .
-      </p>
+      </p>}
     </div>
   );
 }

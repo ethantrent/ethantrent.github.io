@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="350" viewBox="0 0 540 350" role="img" aria-labelledby="title description">
+  <title id="title">Cravyr’s save flow</title>
+  <desc id="description">A right swipe adds a local pick and records the choice through the API. Opening Tonight’s Picks refreshes the list from the saved record.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l7 4-7 4" fill="none" stroke="#42574e" stroke-width="1.7"/></marker>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#cbd0c4"/></pattern>
+  </defs>
+  <rect width="540" height="350" fill="#e9ede3"/>
+  <rect width="540" height="350" fill="url(#grid)"/>
+  <g font-family="system-ui,sans-serif" fill="#233a33">
+    <text x="28" y="49" font-family="Georgia,serif" font-size="33">From swipe to saved place</text>
+    <path d="M28 68h484" fill="none" stroke="#a4b09f"/>
+    <g font-family="monospace" font-size="16" fill="#405449">
+      <text x="28" y="105">DISCOVER</text>
+      <text x="28" y="249">OPEN SAVED TAB</text>
+      <text x="294" y="249">API</text>
+    </g>
+    <g fill="none" stroke="#42574e" stroke-width="2.7" marker-end="url(#arrow)">
+      <path d="M239 150h44"/>
+      <path d="M406 185v42"/>
+      <path d="M290 293h-46"/>
+    </g>
+    <g stroke="#819081">
+      <rect x="28" y="117" width="208" height="66" rx="6" fill="#fbfbf6"/>
+      <rect x="294" y="117" width="218" height="66" rx="6" fill="#fbfbf6"/>
+      <rect x="294" y="260" width="218" height="66" rx="6" fill="#cfdcc8"/>
+      <rect x="28" y="260" width="208" height="66" rx="6" fill="#294438" stroke="#294438"/>
+    </g>
+    <g font-size="26" text-anchor="middle">
+      <text x="132" y="159">Swipe right</text>
+      <text x="403" y="159">Add local pick</text>
+      <text x="403" y="302">Record swipe</text>
+      <text x="132" y="302" fill="#fff">Refresh picks</text>
+    </g>
+  </g>
+</svg>

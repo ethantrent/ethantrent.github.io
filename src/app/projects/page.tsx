@@ -1,51 +1,80 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { earlierProjects, getProject, projectCollection } from "@/data/projects";
 import { publicCode } from "@/data/public-code";
-import { ProjectFeature } from "@/components/ProjectFeature";
-import { siteConfig } from "@/data/site";
+import { publicPath } from "@/lib/publicPath";
+import "./collection.css";
+
+const cravyr = getProject("cravyr");
+const campus = getProject("byui-chatbot");
+const { description } = projectCollection;
+
 export const metadata: Metadata = {
-  openGraph: { url: "/projects/", images: ["/og.png"] },
-  title: "Work",
-  description: siteConfig.seoPages.projects,
+  title: "Projects",
+  description,
   alternates: { canonical: "/projects/" },
+  openGraph: { title: "Projects · Ethan Trent", description, url: "/projects/", images: ["/og.png"] },
 };
+
 export default function ProjectsPage() {
   return (
-    <div className="shell pb-16">
-      <header className="page-head">
-        <h1 className="editorial-title">Work</h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          {siteConfig.pageIntros.projects}
-        </p>
-        <Link href="/skills/" className="text-link mt-4">
-          Capabilities with examples
-        </Link>
+    <div className="shell collection-page">
+      <header className="collection-head">
+        <h1>Projects</h1>
+        <p>{projectCollection.introduction}</p>
       </header>
-      <section aria-labelledby="case-studies-heading">
-        <h2 id="case-studies-heading" className="mb-3 text-2xl font-medium">Case studies</h2>
-        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-muted">
-          These project repositories aren’t public. The case studies explain my
-          contributions, the available artifacts, and what the results can tell us.
-        </p>
-        {projects.map((project) => (
-          <ProjectFeature heading="h3" key={project.id} project={project} />
+      <article className="project-spread" data-project={cravyr.id}>
+        <div className="project-spread-copy">
+          <p className="collection-meta">{cravyr.category} · {cravyr.year}</p>
+          <h2><Link href={cravyr.href}>{cravyr.name}</Link></h2>
+          <p>{projectCollection.cravyrIntroduction}</p>
+          <div data-project-links><Link href={cravyr.href} className="collection-link">Inside the save flow <ArrowRight aria-hidden="true" size={16} /></Link></div>
+        </div>
+        <figure>
+          <Link href={cravyr.href} aria-label="Explore the Cravyr case study">
+            <Image loading="eager" src={publicPath("/artifacts/cravyr-save-flow.svg")} alt="Decision diagram tracing a restaurant from a swipe to the saved list." width={540} height={350} />
+          </Link>
+          <figcaption>The save flow in the mobile prototype.</figcaption>
+        </figure>
+      </article>
+      <section aria-labelledby="other-cases">
+        <div className="collection-divider"><h2 id="other-cases">Product and community work</h2><Link href="/work/" className="collection-link">My career <ArrowRight aria-hidden="true" size={16} /></Link></div>
+        <article className="campus-spread" data-project={campus.id}>
+          {campus.presentation.kind === "screenshot" && (
+            <figure>
+              <Link href={campus.href} aria-label="View the BYU–I Support Agent case study">
+                <Image src={publicPath(campus.presentation.src)} alt={campus.presentation.alt} width={1024} height={506} sizes="(max-width: 760px) 100vw, 550px" />
+              </Link>
+              <figcaption>{campus.presentation.caption}</figcaption>
+            </figure>
+          )}
+          <div>
+            <p className="collection-meta">{campus.category} · {campus.year}</p>
+            <h3><Link href={campus.href}>{campus.name}</Link></h3>
+            <p data-contribution>{campus.contribution}</p>
+            <p data-outcome>{campus.outcome}</p>
+            <div data-project-links><Link href={campus.href} className="collection-link">Read the case study <ArrowRight aria-hidden="true" size={16}/></Link></div>
+          </div>
+        </article>
+        {earlierProjects.filter((project) => project.id !== campus.id).map((project) => (
+          <article className="case-index-row" data-project={project.id} key={project.id}>
+            <div><p className="collection-meta">{project.category} · {project.year}</p><h3><Link href={project.href}>{project.name}</Link></h3></div>
+            <p data-contribution>{project.contribution}</p>
+            <div data-project-links><Link href={project.href} className="collection-link" aria-label={`Read the ${project.name} case study`}>Read case <ArrowRight aria-hidden="true" size={16}/></Link></div>
+          </article>
         ))}
       </section>
-      <section id="public-code" aria-labelledby="public-code-heading" className="border-t border-hairline pt-9">
-        <h2 id="public-code-heading" className="text-2xl font-medium">Explore the code</h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-          Public repositories with code, setup notes, and project context.
-        </p>
-        <div className="mt-6 grid gap-x-10 md:grid-cols-2">
-          {publicCode.map((project) => (
-            <div key={project.id} className="border-t border-hairline py-5">
-              <h3 className="text-xl font-medium"><a href={project.href} className="text-link">{project.name}</a></h3>
-              <p className="mt-2 text-base leading-relaxed text-fg-muted">{project.description}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{project.limitations}</p>
-            </div>
-          ))}
-        </div>
+      <section id="public-code" aria-labelledby="public-code-heading" className="code-directory">
+        <div className="collection-divider"><h2 id="public-code-heading">Explore the code</h2><Link className="collection-link" href="/lab/">Visit the Lab <ArrowRight aria-hidden="true" size={16}/></Link></div>
+        {publicCode.map((project) => (
+          <div className="code-item" key={project.id}>
+            <h3><a className="collection-link" href={project.href}>{project.name} <ArrowUpRight aria-hidden="true" size={14}/></a></h3>
+            <div><p>{project.description}</p><p className="code-limits">{project.limitations}</p></div>
+          </div>
+        ))}
+        <Link className="collection-link" href="/skills/">Capabilities with examples <ArrowRight aria-hidden="true" size={16}/></Link>
       </section>
     </div>
   );

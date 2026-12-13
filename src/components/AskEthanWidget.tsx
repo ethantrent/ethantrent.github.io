@@ -149,7 +149,7 @@ export function AskEthanWidget() {
           </p>
         ) : null}
         {status === "error" ? (
-          <p role="alert" className="text-sm text-red-800">
+          <p role="alert" className="text-sm text-[var(--error)]">
             Couldn’t reach the assistant. Try again, or email Ethan directly.
           </p>
         ) : null}
@@ -176,7 +176,7 @@ export function AskEthanWidget() {
           <button
             type="submit"
             disabled={!apiUrl || !input.trim() || status === "loading"}
-            className="flex h-11 w-11 shrink-0 items-center justify-center bg-accent text-white disabled:opacity-40"
+            className="flex h-11 w-11 shrink-0 items-center justify-center bg-accent text-bg disabled:opacity-40"
             aria-label="Send question"
           >
             <Send size={18} />

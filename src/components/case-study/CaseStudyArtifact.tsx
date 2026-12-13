@@ -23,6 +23,14 @@ export function CaseStudyArtifact({ artifact }: { artifact: Artifact }) {
   });
   const src = publicPath(artifact.src);
 
+  // Before hydration (and without JavaScript) the trigger is an ordinary image link.
+  useEffect(() => {
+    const link = trigger.current;
+    if (!link || !dialog.current?.showModal) return;
+    link.setAttribute("aria-haspopup", "dialog");
+    return () => link.removeAttribute("aria-haspopup");
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
     const previousOverflow = document.body.style.overflow;
@@ -38,7 +46,6 @@ export function CaseStudyArtifact({ artifact }: { artifact: Artifact }) {
         ref={trigger}
         href={src}
         aria-label={`View image: ${artifact.alt}`}
-        aria-haspopup="dialog"
         aria-controls={id}
         className="project-visual block"
         onClick={(event) => {

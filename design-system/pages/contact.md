@@ -1,7 +1,3 @@
-# Contact behavior
+# Contact
 
-Follow [DESIGN.md](../../DESIGN.md). Use a direct invitation, the existing form, email, LinkedIn, and the dated résumé download.
-
-Use 14px form labels and 16px editable field text. Allow long direct-contact addresses to wrap, including with enlarged text and user spacing overrides.
-
-Preserve native required/email validation, visible focus, a disabled submitting state, and announced success/error messages. Preserve the entered message on failure and offer direct email. Use mocked requests during validation; never send test inquiries to the real service.
+Follow the [design system](../../DESIGN.md). Show public email and LinkedIn near the invitation. With a Formspree ID, use native validation, 16px editable text, announced success and failure, and a disabled submitting state. Preserve the message after an error. With no form configuration, offer direct email. The résumé link uses the current public-safe download. Use mock endpoints during validation.

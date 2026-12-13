@@ -17,6 +17,51 @@ export type CaseSection = {
   }[];
 };
 export const caseStudies: Record<string, CaseSection[]> = {
+  cravyr: [
+    {
+      id: "problem",
+      title: "Deciding where to eat",
+      aliases: [],
+      paragraphs: [
+        "Cravyr starts with a small decision. Someone looking for dinner can swipe through nearby restaurants and keep the places they might want to revisit. The shortlist has its own tab, so discovery can continue after a save.",
+      ],
+    },
+    {
+      id: "decisions",
+      title: "What happens after a swipe",
+      aliases: [],
+      paragraphs: [
+        "A right swipe adds the restaurant to Tonight’s Picks immediately. Meanwhile, the app sends the swipe to the API. When the saved tab regains focus, it fetches the saved list and replaces the temporary entries with the server’s version.",
+        "This keeps the discovery flow responsive, with a trade-off. A missed network request can leave the local shortlist and the saved record out of step until the next refresh. Undo removes the temporary pick and asks the API to reverse the swipe.",
+      ],
+      artifacts: [
+        {
+          src: "/artifacts/cravyr-save-flow.svg",
+          alt: "A right swipe adds a temporary pick on the device and records the swipe through the API. Reopening Tonight’s Picks refreshes the saved list.",
+          caption: "Decision diagram based on Cravyr’s Discover and saved-tab implementations.",
+          width: 540,
+          height: 350,
+        },
+      ],
+    },
+    {
+      id: "contribution",
+      title: "Inside the implementation",
+      aliases: [],
+      paragraphs: [
+        "I worked on Cravyr as an independent mobile project. An Expo client displays the deck, an Express API handles restaurant and swipe requests, and shared TypeScript definitions describe the records that move between them. The API uses Google Places for restaurant data.",
+        "The public repository includes API tests for authentication, request validation and social endpoints. Trying the full mobile experience requires a configured development environment.",
+      ],
+    },
+    {
+      id: "results",
+      title: "Where it stands",
+      aliases: [],
+      paragraphs: [
+        "The discovery and save flows are implemented in the public source. App-store distribution, adoption and measured device performance remain open questions. One useful next test would be to interrupt the network between a swipe and a refresh, then check exactly what the diner sees.",
+      ],
+    },
+  ],
   "auditai-ics": [
     {
       id: "problem",
@@ -92,6 +137,8 @@ export const caseStudies: Record<string, CaseSection[]> = {
         {
           src: "/artifacts/byui-support-agent-ui.png",
           alt: "BYU–Idaho Support Agent with suggested questions and a live representative option",
+          width: 1024,
+          height: 506,
           caption:
             "Existing institutional beta screenshot. Campus login is required to access the service.",
         },

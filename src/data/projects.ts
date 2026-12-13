@@ -105,8 +105,28 @@ export const earlierProjects: Project[] = [
     description: ["Peer interview preparation and member-led feedback."],
   },
 ];
+const cravyr: Project = {
+  id: "cravyr",
+  contentStatus: "verified",
+  name: "Cravyr",
+  year: "2026",
+  category: "Independent product",
+  problem: "A way to keep a shortlist of nearby restaurants while deciding where to eat.",
+  decision: "Let a swipe add a place to the shortlist immediately, then refresh the list from the server.",
+  contribution: "I worked on the restaurant discovery flow, from the mobile swipe deck to the API that records each choice.",
+  outcome: "The public implementation includes discovery, saving and undo. User adoption and store release remain unverified.",
+  role: "Independent development",
+  status: "Mobile prototype · Public source",
+  description: ["Restaurant discovery and a saved shortlist."],
+  tags: ["Product decisions", "React Native", "TypeScript"],
+  presentation: { kind: "text" },
+  href: "/projects/cravyr/",
+  externalHref: "https://github.com/ethantrent/cravyr",
+  externalCtaLabel: "Explore the source on GitHub",
+};
+
 // Only confirmed project accounts belong in public pages, metadata and assistant context.
-export const projects: Project[] = earlierProjects.filter(
+export const projects: Project[] = [cravyr, ...earlierProjects].filter(
   (project) => project.contentStatus === "verified",
 );
 export function getProject(id: string): Project {
@@ -114,3 +134,9 @@ export function getProject(id: string): Project {
   if (!project) throw new Error(`Unknown project: ${id}`);
   return project;
 }
+
+export const projectCollection = {
+  description: "Independent software and selected product work by Ethan Trent, from restaurant discovery to campus support.",
+  introduction: "A few things I’ve worked on, from deciding where to eat to helping a student find the right person on campus.",
+  cravyrIntroduction: "A restaurant might be right for tonight, or for another day. I worked on a mobile app where a swipe adds a place to a shortlist you can come back to.",
+} as const;

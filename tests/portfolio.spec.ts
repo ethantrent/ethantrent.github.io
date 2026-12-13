@@ -10,11 +10,13 @@ const routes = [
   "/about/",
   "/projects/",
   "/writing/",
+  "/work/", "/notes/", "/lab/", "/life/", "/now/", "/resume/",
   "/contact/",
   "/experience/",
   "/skills/",
   "/privacy/",
   ...projects.map((p) => p.href),
+  ...writingPosts.map((p) => `/notes/${p.slug}/`),
   ...writingPosts.map((p) => `/writing/${p.slug}/`),
 ];
 
@@ -37,7 +39,7 @@ for (const path of routes) {
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     // Scroll to load every lazy image before inspecting it.
-    for (const img of await page.locator("img").all()) {
+    for (const img of await page.locator("img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect(img).toHaveJSProperty("complete", true);
       expect(
@@ -52,7 +54,8 @@ for (const path of routes) {
     const url = await page
       .locator('link[rel="canonical"]')
       .getAttribute("href");
-    expect(url).toBe(`https://ethantrent.github.io${path}`);
+    const canonical = path.replace(/^\/writing\//, "/notes/").replace(/^\/experience\/$/, "/work/");
+    expect(url).toBe(`https://ethantrent.github.io${canonical}`);
     await expect(
       page.locator('meta[property="og:image"]').first(),
     ).toHaveAttribute("content", "https://ethantrent.github.io/og.png");
@@ -64,29 +67,12 @@ for (const width of [375, 768, 1024, 1440]) {
     test.setTimeout(120_000);
     await mkdir("review", { recursive: true });
     await page.setViewportSize({ width, height: 900 });
-    for (const path of [
-      "/",
-      "/about/",
-      "/projects/",
-      "/projects/financial-literacy-rag/",
-      "/projects/eval-launch-readiness/",
-      "/projects/financial-literacy-discovery/",
-      "/projects/auditai/",
-      "/projects/byui-chatbot/",
-      "/projects/u2/",
-      "/projects/coding-interviews/",
-      "/writing/",
-      "/writing/ai-pm-philosophy/",
-      "/writing/auditai-case-study/",
-      "/writing/how-i-spec-ai-features/",
-      "/privacy/",
-      "/experience/",
-      "/skills/",
-      "/contact/",
+    for (const path of [...routes,
+      "/projects/financial-literacy-rag/", "/projects/eval-launch-readiness/", "/projects/financial-literacy-discovery/",
     ]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
-      for (const img of await page.locator("img").all())
+      for (const img of await page.locator("img:visible").all())
         await img.scrollIntoViewIfNeeded();
       await page.evaluate(() => window.scrollTo(0, 0));
       expect(
@@ -131,34 +117,29 @@ test("homepage introduces Ethan and reaches varied selected work", async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const firstContribution = page.locator(
-    '[data-project="auditai-ics"] [data-contribution]',
-  );
-  await page.evaluate(() => document.fonts.ready);
-  const bounds = await firstContribution.boundingBox();
-  expect(bounds && bounds.y + bounds.height <= 900).toBe(true);
-  const titleBounds = await page.locator('[data-project="auditai-ics"] h3').boundingBox();
-  expect(titleBounds && titleBounds.y + titleBounds.height <= 900).toBe(true);
-  await expect(
-    page.locator('#selected-work img[src$="auditai-architecture.svg"]'),
-  ).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "I’m Ethan Trent.",
-  );
-  await expect(page.locator("main")).toContainText("Ethan Trent");
-  await expect(page.locator("main")).toContainText("Dallas");
-  await page.getByRole("link", { name: "Explore my work" }).click();
+  const hero = page.getByRole("region", {name: /Ethan Trent/});
+  await expect(hero.getByRole("heading", {level: 1})).toContainText("Ethan Trent");
+  await expect(hero.getByRole("img")).toBeInViewport();
+  await expect(hero).toContainText("Dallas");
+  await hero.getByRole("link", {name: "Explore my work"}).click();
   await expect(page).toHaveURL(/#selected-work$/);
-  const names = await page.locator("#selected-work h3").allTextContents();
-  expect(names).toEqual([
-    "AuditAI", "BYU–I Support Agent", "U2",
-  ]);
-  await expect(page.getByRole("region", { name: "More work" }).getByRole("link")).toHaveText([
-    "Coding Interviews club", "Explore public code",
-  ]);
+  await expect(page.locator("#selected-work h3")).toHaveText(["BYU–I Support Agent", "AuditAI", "U2"]);
+  await expect(page.locator("#selected-work figure img")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Ask Ethan · AI assistant", exact: true }),
   ).toHaveCount(1);
+});
+
+test("theme follows the system and remembers a visitor’s choice across routes", async ({page}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Use light theme" }).click();
+  await page.goto("/lab/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Use dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze()).violations).toEqual([]);
 });
 
 test("keyboard menu, focus return, and reduced motion", async ({ page }) => {

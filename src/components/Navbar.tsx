@@ -3,49 +3,63 @@ import { containDialogFocus, dismissOnBackdrop } from "@/lib/dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
 
 const nav = [
-  ["/projects/", "Work"],
+  ["/", "Home"],
   ["/about/", "About"],
-  ["/writing/", "Notes"],
-  ["/contact/", "Contact"],
+  ["/work/", "Work"],
+  ["/lab/", "Lab"],
+  ["/notes/", "Notes"],
 ] as const;
 export function Navbar() {
   const path = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const active = (href: string) => path.startsWith(href.replace(/\/$/, ""));
+  const active = (href: string) => {
+    if (href === "/") return path === "/";
+    if (href === "/work/" && /^\/(experience|projects)(\/|$)/.test(path)) return true;
+    if (href === "/notes/" && /^\/writing(\/|$)/.test(path)) return true;
+    return path === href.slice(0, -1) || path.startsWith(href);
+  };
   const close = () => dialog.current?.close();
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-bg">
-      <div className="shell flex min-h-16 items-center justify-between gap-6">
-        <Link href="/" className="text-lg font-medium tracking-tight">
-          Ethan Trent
+    <header className="site-mast">
+      <div className="shell mast-inner">
+        <Link href="/" className="brand">
+          <span aria-hidden="true" className="monogram">et</span> Ethan Trent
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Primary" className="mast-nav">
           {nav.map(([href, label]) => (
             <Link
               key={href}
               href={href}
               aria-current={active(href) ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center text-sm ${active(href) ? "text-accent underline underline-offset-8" : "text-fg hover:text-accent"}`}
+
             >
               {label}
             </Link>
           ))}
         </nav>
+        <div className="mast-actions"><ThemeToggle />
         <button
           ref={trigger}
           onClick={() => dialog.current?.showModal()}
           aria-label="Open menu"
           aria-haspopup="dialog"
           aria-controls="mobile-nav"
-          className="flex h-11 w-11 shrink-0 items-center justify-center md:hidden"
+          className="menu-trigger"
         >
           <Menu size={22} />
-        </button>
+        </button></div>
       </div>
+      <noscript>
+        <style>{".mast-actions { display:none }"}</style>
+        <nav aria-label="Mobile navigation" className="shell flex flex-wrap gap-x-5 py-2 md:hidden">
+          {nav.map(([href, label]) => <Link key={href} href={href} className="text-link">{label}</Link>)}
+        </nav>
+      </noscript>
       <dialog
         id="mobile-nav"
         ref={dialog}
@@ -73,7 +87,7 @@ export function Navbar() {
           </button>
         </div>
         <nav className="mt-5 flex flex-col" aria-label="Mobile">
-          {nav.map(([href, label]) => (
+          {[...nav, ["/contact/", "Contact"] as const].map(([href, label]) => (
             <Link
               key={href}
               href={href}

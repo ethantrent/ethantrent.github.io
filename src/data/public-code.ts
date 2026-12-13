@@ -1,4 +1,4 @@
-/** Repository descriptions checked against the public READMEs in September 2026. */
+/** Repository descriptions checked against the public READMEs in December 2026. */
 export const publicCode = [
   {
     id: "cravyr",
@@ -18,7 +18,7 @@ export const publicCode = [
     id: "swytch",
     name: "Swytch · AI Studio team project",
     href: "https://github.com/Break-Through-Tech/Swytch-2C-predicting-job-satisfaction-from-person-job-fit",
-    description: "Our team challenge asks whether person-job fit helps predict job satisfaction beyond background factors.",
-    limitations: "The public repository currently contains the challenge brief and starter materials. Public modeling artifacts, individual contributions, and results are not yet documented there.",
+    description: "This AI Studio team challenge examines whether person-job fit helps predict job satisfaction. The public repository includes analysis notebooks, model evaluation and a prototype web application.",
+    limitations: "The repository documents team work. Individual model results and development of the prototype are credited in the team’s README.",
   },
 ] as const;

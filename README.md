@@ -1,55 +1,39 @@
 # Ethan Trent’s portfolio
 
-Ethan Trent’s confirmed project work, background, and notes. Home features AuditAI, the BYU–I Support Agent prototype, and U2. Contributions and reported outcomes retain their ownership and measurement limits. Unfinished roadmap accounts are excluded from the application and assistant; the original local drafts remain in the ignored review archive and Git history. Publishing requires a separate explicit request.
+Ethan’s personal website brings together product work, independent software, notes, and life outside work. This is the source repository for [ethantrent.github.io](https://ethantrent.github.io/). The separate [portfolio repository](https://github.com/ethantrent/portfolio) is an archived mirror. The creator website lives at [TrentET.com](https://trentet.com/).
 
-Live destination: [ethantrent.github.io](https://ethantrent.github.io). Next.js App Router, TypeScript, Tailwind CSS, and static export to GitHub Pages remain the architecture. Contact uses Formspree; the optional AI portfolio assistant uses a separate [Cloudflare Worker](workers/ask-ethan/README.md).
+## Local development
 
-## Development and validation
+Use Node 22 to match GitHub Actions, npm, and an installed Google Chrome for the browser checks.
 
-```bash
+```sh
 npm ci
 npm run dev
-npm run lint
-npm run typecheck
-npm run build
-npm run test:e2e
 ```
 
-The test suite uses Playwright with an installed Google Chrome (`channel: chrome`). It starts a local dev server on port 3100 with test-only service URLs and mocks external form/chat requests. It checks routes, assets, old anchors, responsive layouts, accessibility, keyboard dialogs, and success/error states. Screenshots go to ignored `review/`; test reports are also ignored. No real inquiry is sent.
+Run `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run test:e2e`. The Playwright suite starts an isolated server on port 3100 and mocks contact submissions and assistant requests.
 
-`npm run build` writes `out/`. To review the export, serve that directory using any local static file server; `next start` is not a static-export server.
+The Next.js App Router generates static HTML, client navigation payloads, and local assets in `out/`. To inspect the export with directory-index routing, run `python3 -m http.server 4385 --bind 127.0.0.1 --directory out` on an available port. Plain anchors, career chapters, case studies, contact details, and notes remain readable without JavaScript.
 
-The September 17, 2026 content pass passed lint, TypeScript, static export, and all 46 browser/Worker checks. After final copy refinements, the build and all 12 targeted content/Worker checks passed again. The export had 742 checked local references with no missing files or anchors. Form/model requests were mocked or blocked.
+## Editing the site
 
-Review covered responsive layouts, keyboard access, legacy anchors, image-viewer behavior, and 320px text enlargement. Native browser zoom was not repeated in this pass. Screenshot archives and detailed validation remain in ignored `review/`; this was implementation review, not recruiter research.
+- [CONTENT.md](CONTENT.md) maps public material to its data files, sources, verification limits, and outstanding requests for Ethan.
+- [DESIGN.md](DESIGN.md) documents typography, themes, page composition, interaction, and responsive behavior.
+- [VALIDATION.md](VALIDATION.md) records the release checks and remaining improvements.
 
-## Content and design
+Project slugs come from verified entries in `src/data/projects.ts` and their sections in `src/data/case-studies.ts`. Notes use `src/data/writing.ts`. Updating `src/data/now.ts` changes both the homepage and the Now page. Set its date when the content changes.
 
-Home introduces Ethan through his background and three confirmed projects, followed by links to Coding Interviews and public code. Work includes the four full case summaries and links to Cravyr, ProfScore, and the Swytch team starter workspace. Public code is distinguished from private case-study repositories. No new adoption, runtime-verification, or team modeling results are claimed.
+For résumé revisions, edit the shared professional facts and the printable résumé page, start the site locally, then run `node scripts/export-resume.mjs http://127.0.0.1:3000/`. This regenerates the tracked download at its established URL. Build again to include the PDF in the export.
 
-- [Public profile](src/data/public-profile.ts): current role, background, contact, and conservative availability wording; also used by the Worker.
-- [Projects](src/data/projects.ts): shared summaries, contributions, decisions, status, captions, and scoped outcomes.
-- [Public code](src/data/public-code.ts): repository links, scope, and evidence limitations shared with the assistant.
-- [Case studies](src/data/case-studies.ts): five-section narratives and artifact references.
-- [Notes](src/data/writing.ts): reflective essays; original dates preserved, revisions dated separately.
-- [Experience](src/data/experience.ts): brief professional and educational context.
-- [Design system](DESIGN.md): warm palette, Inter typography, project treatments, copy, and interaction guidance.
+## Deployment and settings
 
-Navigation labels Work and Notes retain `/projects/` and `/writing/`. Four project cases and three article URLs remain published. The three former local roadmap URLs retain an unavailable message and Work link, use `noindex`, and are absent from the sitemap. Experience and Capabilities are secondary pages. The existing résumé PDF is unchanged and labeled “Résumé — through summer 2026.” Do not add confidential employer material or unbuilt roadmap projects to this public repo.
+The [existing Pages workflow](.github/workflows/deploy.yml) publishes pushes to `main` and manual dispatches. Review this redesign locally on `redesign/personal-portfolio` and obtain Ethan’s approval before merge or deployment. The optional [Ask Ethan Worker](workers/ask-ethan/README.md) has a separate release.
 
-## Configuration
-
-Copy `.env.example` to `.env.local` and set values as needed. `NEXT_PUBLIC_*` variables are public and are embedded at build time.
-
-| Variable | Purpose |
+| Build-time setting | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Production canonical URL; defaults to `https://ethantrent.github.io`. |
-| `GITHUB_PAGES_BASE_PATH` / `NEXT_PUBLIC_BASE_PATH` | Only for a project-site subpath; leave unset for this user site. |
-| `NEXT_PUBLIC_FORMSPREE_FORM_ID` | Formspree ID for the contact form. Without it, direct email remains available. |
-| `NEXT_PUBLIC_ASK_ETHAN_API_URL` | Overrides the Worker URL. Unset uses `siteConfig`; explicitly empty disables chat requests and shows direct contact links. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL. Defaults to the GitHub Pages user site. |
+| `GITHUB_PAGES_BASE_PATH`, `NEXT_PUBLIC_BASE_PATH` | Matching route and asset prefixes for a project-site build. Leave unset at the user-site root. |
+| `NEXT_PUBLIC_FORMSPREE_FORM_ID` | Enables the existing contact form. Direct email and LinkedIn are available independently. |
+| `NEXT_PUBLIC_ASK_ETHAN_API_URL` | Overrides the existing assistant endpoint. Set to an empty string for the contact-only fallback. |
 
-## Publication
-
-The existing [Pages workflow](.github/workflows/deploy.yml) builds and deploys on a push to `main`. Review the local site and content before pushing. The Worker is deployed separately; its changes must also be reviewed and deployed for production answers to match the redesigned site. No visibility or deployment settings were changed by this redesign.
-
-The workflow reads the existing Formspree and optional assistant URL Actions secrets. Rebuild after changing public environment values. There is no visitor counter or automatic publishing added by the redesign.
+All `NEXT_PUBLIC_*` values are public. Provider credentials belong in the Worker’s secret store. The site has no analytics or visitor accounts.

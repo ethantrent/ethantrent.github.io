@@ -1,21 +1,23 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/data/site";
 import { projects } from "@/data/projects";
 import { writingPosts } from "@/data/writing";
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const root = (
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://ethantrent.github.io"
-  ).replace(/\/$/, "");
   const routes = [
     "/",
     "/about/",
     "/projects/",
-    "/writing/",
-    "/experience/",
+    "/notes/",
+    "/work/",
+    "/now/",
+    "/lab/",
+    "/life/",
+    "/resume/",
     "/skills/",
     "/contact/",
     ...projects.map((p) => p.href),
-    ...writingPosts.map((p) => `/writing/${p.slug}/`),
+    ...writingPosts.map((p) => `/notes/${p.slug}/`),
   ];
-  return routes.map((path) => ({ url: root + path }));
+  return routes.map((path) => ({ url: siteUrl + path }));
 }

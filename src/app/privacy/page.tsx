@@ -23,6 +23,7 @@ export default function PrivacyPage() {
         This site is a static portfolio hosted on GitHub Pages. It does not run
         first-party analytics, advertising pixels, or account systems.
       </p>
+      <p className="mt-3 text-sm leading-relaxed text-muted">Your browser stores your color theme on this device when you change it.</p>
       <h2 className="font-display mt-10 text-lg font-medium text-fg">
         Contact form
       </h2>

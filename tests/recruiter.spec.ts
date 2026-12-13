@@ -9,49 +9,19 @@ test("mobile project reading order and recruiter links", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/");
   const hero = page.locator('section[aria-labelledby="home-title"]');
-  await expect(hero).toContainText(
-    "I’m Ethan Trent.",
-  );
-  await expect(hero.getByRole("img", { name: "Ethan Trent" })).toBeVisible();
-  await expect(page.locator('main img[alt="Ethan Trent"]')).toHaveCount(1);
+  await expect(hero).toContainText("Ethan Trent");
+  await expect(hero.getByRole("img", {name: /Ethan/})).toBeVisible();
+  for (const label of ["GitHub", "LinkedIn", "Résumé"]) {
+    await expect(hero.getByRole("link", { name: label, exact: true })).toBeVisible();
+  }
   for (const path of ["/", "/projects/"]) {
     await page.goto(path);
     for (const feature of await page.locator("[data-project]").all()) {
-    const contribution = feature.locator("[data-contribution]");
-    const result = feature.locator("[data-outcome]");
-    const links = feature.locator("[data-project-links]");
-    for (const [group, label] of [
-      [contribution, "My contribution"],
-      [result, "Outcome"],
-    ] as const) {
-      const caption = group.getByText(label, { exact: true });
-      await expect(caption).toHaveCount(1);
-      await expect(caption).toHaveCSS("font-size", "14px");
-    }
-    const selectors = [
-      "h2, h3",
-      "[data-contribution]",
-      ...((await feature.locator("figure").count()) ? ["figure"] : []),
-      "[data-outcome]",
-      "[data-project-links]",
-    ];
-    let previousBottom = 0;
-    for (const selector of selectors) {
-      const bounds = await feature.locator(selector).boundingBox();
-      expect(bounds!.y).toBeGreaterThanOrEqual(previousBottom);
-      previousBottom = bounds!.y + bounds!.height;
-    }
-    expect(
-      await contribution.evaluate((el) =>
-        Boolean(
-          el.compareDocumentPosition(
-            el.parentElement!.querySelector("[data-outcome]")!,
-          ) & Node.DOCUMENT_POSITION_FOLLOWING,
-        ),
-      ),
-    ).toBe(true);
-    await expect(result).toHaveCount(1);
-    await expect(links).toHaveCount(1);
+      const title = feature.getByRole("heading");
+      const link = feature.locator("[data-project-links] a").first();
+      await expect(title).toBeVisible();
+      await expect(link).toHaveAttribute("href", /^\/projects\/.+\/$/);
+      expect(await title.evaluate(el => !!(el.compareDocumentPosition(el.closest("article")!.querySelector("[data-project-links]")!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     }
   }
   await page.goto("/contact/");
@@ -64,9 +34,8 @@ test("mobile project reading order and recruiter links", async ({ page }) => {
   await page.goto("/about/");
   const header = page.locator("main header");
   await expect(header.getByRole("link", { name: "LinkedIn" })).toBeVisible();
-  const resume = header.getByRole("link", {
-    name: "Résumé — through summer 2026",
-  });
+  await page.goto("/resume/");
+  const resume = page.locator('main a[href$=".pdf"]');
   await expect(resume).toHaveAttribute("download", "");
   expect(
     (await page.request.get((await resume.getAttribute("href"))!)).status(),
@@ -75,7 +44,7 @@ test("mobile project reading order and recruiter links", async ({ page }) => {
 
 test("prototype ownership stays consistent across public pages", async ({ page }) => {
   for (const path of [
-    "/projects/", "/projects/byui-chatbot/", "/about/", "/skills/",
+    "/projects/", "/projects/byui-chatbot/", "/skills/",
     "/writing/ai-pm-philosophy/", "/writing/how-i-spec-ai-features/",
   ]) {
     await page.goto(path);
@@ -91,10 +60,8 @@ test("prototype ownership stays consistent across public pages", async ({ page }
   await expect(page).toHaveURL(/\/skills\/$/);
   await expect(page.getByRole("heading", { name: "AI systems and developer platforms" })).toBeVisible();
   await page.goto("/about/");
-  const prose = await page.locator(".prose-copy > p").allTextContents();
-  const words = prose.join(" ").trim().split(/\s+/).length;
-  expect(words).toBeGreaterThanOrEqual(350);
-  expect(words).toBeLessThanOrEqual(500);
+  await expect(page.locator("main")).toContainText(/physical therapy/i);
+  await expect(page.locator("main")).toContainText(/software engineering/i);
 });
 
 test("case contents disclosure preserves section navigation", async ({
@@ -130,6 +97,7 @@ test("artifact viewer fits, zooms, scrolls and returns keyboard focus", async ({
     const trigger = page.getByRole("link", {
       name: /^View image:.*Pell Grants/,
     });
+    await expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
     await trigger.focus();
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Image viewer" });

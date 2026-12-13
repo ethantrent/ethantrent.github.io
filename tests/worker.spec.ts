@@ -49,7 +49,7 @@ test("Worker contract and conservative offline answers", async () => {
   expect(heuristicReply("How did Ethan get into product?")).toContain(
     "physical therapy",
   );
-  expect(heuristicReply("résumé")).toContain("through summer 2026");
+  expect(heuristicReply("résumé")).toContain("https://ethantrent.github.io/resume/");
   const u2Reply = heuristicReply("Was Ethan the U2 developer?");
   expect(u2Reply).toContain("Ethan was U2’s sole developer");
   expect(u2Reply).toContain("Paid internship: July–December 2025");
@@ -94,7 +94,7 @@ test("Worker shares facts with model and falls back on provider failure", async 
   expect(prompt).not.toContain("I built the citation-first assistant");
   expect(prompt).toContain("since June 2026");
   expect(prompt).toContain("Machine Learning Foundations certificate");
-  expect(prompt).toContain("public starter materials");
+  expect(prompt).toContain("analysis notebooks and a prototype web application");
   expect(prompt).not.toContain("For technical AI product roles:");
   const fallback = await worker.fetch(request(), {
     AI: {
@@ -123,7 +123,7 @@ test("assistant excludes archived accomplishments and describes available eviden
   expect(heuristicReply("What analytics did Ethan work on?")).toContain("developing his evaluation and security knowledge");
   expect(heuristicReply("Tell me about Cravyr")).toContain("https://github.com/ethantrent/cravyr");
   expect(heuristicReply("Tell me about ProfScore")).toContain("not a verified compatibility guarantee");
-  expect(heuristicReply("Tell me about Swytch")).toContain("results are not yet documented");
+  expect(heuristicReply("Tell me about Swytch")).toContain("documents team work");
   expect(heuristicReply("Where can I explore Ethan’s public code?")).toContain("their source repositories are not public");
   expect(heuristicReply("What has Ethan been reading?")).toContain("Completed reading Inspired and The Mom Test");
 });

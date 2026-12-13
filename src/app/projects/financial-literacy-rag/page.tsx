@@ -3,7 +3,7 @@ import { UnavailableCase } from "@/components/case-study/UnavailableCase";
 
 export const metadata: Metadata = {
   title: "Case study unavailable",
-  description: "Explore Ethan Trent’s published project contributions and public code on the Work page.",
+  description: "Explore Ethan Trent’s published project contributions and public code on the Projects page.",
   alternates: { canonical: "/projects/financial-literacy-rag/" },
   robots: { index: false, follow: true },
   openGraph: {

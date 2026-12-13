@@ -2,9 +2,9 @@ export type WritingPost = {
   slug: string;
   title: string;
   date: string;
-  updatedDate: string;
+  updatedDate?: string;
   excerpt: string;
-  projectId: string;
+  projectId?: string;
   content: string[];
 };
 export const writingPosts: WritingPost[] = [
@@ -70,3 +70,5 @@ export function formatPostDate(date: string) {
     timeZone: "UTC",
   });
 }
+
+export const notesIntroduction = "Questions that have stayed with me after a project. Lately, I’ve been writing about the decisions people make around AI tools.";

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f5f2ea"/><g font-family="Inter,Arial,sans-serif" fill="#24251f"><text x="72" y="110" font-size="24" fill="#62645b">Dallas, Texas</text><text x="72" y="220" font-size="64" font-weight="500" letter-spacing="-2">Ethan Trent</text><text x="72" y="306" font-size="30">Product management</text><text x="72" y="358" font-size="30">Assistants &amp; Search at Charles Schwab</text><path d="M72 474H1128" stroke="#d8d4c9"/><text x="72" y="542" font-size="22">Work, background, and notes</text><text x="1128" y="542" text-anchor="end" font-size="22" fill="#62645b">ethantrent.github.io</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Ethan Trent · Product, software, and life in Dallas–Fort Worth</title>
+  <rect width="1200" height="630" fill="#f8f7f4"/>
+  <g fill="#17191c" font-family="Arial, sans-serif">
+    <circle cx="102" cy="91" r="32"/>
+    <text x="99" y="105" text-anchor="middle" fill="#f8f7f4" font-family="Georgia, serif" font-size="42" font-style="italic">et</text>
+    <text x="156" y="100" font-size="25">Dallas–Fort Worth, Texas</text>
+    <text x="69" y="252" font-size="64" letter-spacing="-3">Hi, I’m</text>
+    <text x="62" y="414" font-family="Georgia, serif" font-style="italic" font-size="156" letter-spacing="-8" fill="#426079">Ethan Trent.</text>
+    <path d="M72 490h1056" stroke="#cfcec6" stroke-width="2"/>
+    <text x="72" y="551" font-size="30">Product, software, and life outside work</text>
+    <text x="1128" y="551" text-anchor="end" font-size="22" fill="#565f65">ethantrent.github.io</text>
+  </g>
+</svg>

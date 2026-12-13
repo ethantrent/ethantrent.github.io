@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f5f2ea;
-  --fg: #24251f;
-  --fg-muted: #44483e;
-  --muted: #62645b;
-  --surface: #eeebe2;
-  --surface-2: #e6e6da;
-  --surface-3: #d8dcca;
-  --hairline: #d8d4c9;
-  --hairline-strong: #8b9081;
-  --accent: #355847;
-  --accent-cyan: #355847;
-  --available-green: #355847;
+  color-scheme: light dark;
+  --bg: light-dark(#f8f7f4, #171b1e);
+  --fg: light-dark(#17191c, #f3f1ea);
+  --fg-muted: light-dark(#3e454a, #d3d7d6);
+  --muted: light-dark(#565f65, #b3bdc0);
+  --accent: light-dark(#426079, #adcde4);
+  --error: light-dark(#942e26, #ffb6ad);
+  --sage: light-dark(#627665, #acbfac);
+  --surface: light-dark(#eeede8, #21282c);
+  --surface-2: light-dark(#e6e3dd, #293136);
+  --surface-3: light-dark(#dce3da, #344137);
+  --hairline: light-dark(#cfcec6, #444d50);
+  --hairline-strong: light-dark(#81887f, #82908d);
+  --accent-cyan: var(--accent);
+  --available-green: var(--sage);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -27,13 +32,12 @@
   --color-accent: var(--accent);
   --color-accent-cyan: var(--accent-cyan);
   --color-available: var(--available-green);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
 html {
   scroll-behavior: smooth;
   background: var(--bg);
-  color-scheme: light;
 }
 body {
   background: var(--bg);
@@ -41,7 +45,7 @@ body {
   overflow-wrap: anywhere;
 }
 ::selection {
-  background: #d5dfcc;
+  background: var(--surface-3);
   color: var(--fg);
 }
 a,
@@ -62,16 +66,16 @@ button {
   scroll-margin-top: 5rem;
 }
 .font-display {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.025em;
   font-weight: 400;
 }
 .shell {
-  width: min(100% - 3rem, 1200px);
+  width: min(90%, 1160px);
   margin-inline: auto;
 }
 .page-head {
-  padding-block: 3rem 2rem;
+  padding-block: clamp(3rem, 7vw, 6rem) 2.5rem;
 }
 .eyebrow {
   font-size: 0.875rem;
@@ -80,8 +84,8 @@ button {
   color: var(--muted);
 }
 .editorial-title {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(3.4rem, 6.5vw, 6rem);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.035em;
@@ -96,7 +100,7 @@ button {
   color: var(--accent);
   font-size: 0.875rem;
   text-decoration: underline;
-  text-decoration-color: #a6b1a0;
+  text-decoration-color: var(--hairline-strong);
   text-underline-offset: 0.35em;
 }
 .text-link:hover {
@@ -127,7 +131,7 @@ p a {
   z-index: 100;
   padding: 0.75rem 1rem;
   background: var(--accent);
-  color: white;
+  color: var(--bg);
   transform: translateY(-200%);
 }
 .skip-link:focus {
@@ -158,7 +162,7 @@ p a {
     width: calc(100% - 2.5rem);
   }
   .page-head {
-    padding-block: 3rem 2rem;
+    padding-block: clamp(3rem, 7vw, 6rem) 2.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -175,4 +179,41 @@ p a {
 
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+.site-mast { position: relative; z-index: 30; border-bottom: 1px solid var(--hairline); }
+.mast-inner { display: flex; align-items: center; gap: clamp(.65rem, 2.8vw, 2.5rem); min-height: 4.75rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; font-size: 1.07rem; font-weight: 550; letter-spacing: -.045em; margin-right: auto; }
+.monogram { flex: none; display: inline-grid; place-content: center; width: 2.05rem; height: 2.05rem; padding-right: .12em; border-radius: 50%; background: var(--fg); color: var(--bg); font: italic 1.65rem/.85 var(--font-serif), Georgia, serif; }
+.mast-nav { display: flex; gap: clamp(1rem, 2.4vw, 2.1rem); align-items: center; }
+.mast-nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: .895rem; position: relative; }
+.mast-nav a:hover, .mast-nav [aria-current] { color: var(--accent); }
+.mast-nav [aria-current]::after { content: ""; position: absolute; bottom: .3rem; left: 0; right: 0; height: 1px; background: currentColor; }
+.mast-actions { display: flex; align-items: center; border-left: 1px solid var(--hairline); padding-left: clamp(.35rem, 1.8vw, 1.5rem); }
+.theme-switch, .menu-trigger { display: inline-grid; place-items: center; min-height: 44px; min-width: 44px; border-radius: 50%; }
+.theme-switch:hover, .menu-trigger:hover { background: var(--surface); }
+.dark-action, :root[data-theme="dark"] .light-action { display: none; }
+:root[data-theme="dark"] .dark-action { display: inline; }
+.menu-trigger { display: none; }
+.site-footer { background: var(--surface); border-top: 1px solid var(--hairline); padding-block: clamp(2rem, 5vw, 4rem) 1.25rem; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+.foot-grid nav { display: flex; flex-direction: column; align-items: flex-start; }
+.foot-grid nav a { display: inline-flex; min-height: 44px; align-items: center; padding-block: .4rem; color: var(--fg-muted); font-size: .93rem; }
+.foot-grid nav a:hover, .foot-legal a:hover { text-decoration: underline; }
+.foot-legal { margin-top: 2rem; border-top: 1px solid var(--hairline); padding-top: .85rem; display: flex; align-items: center; gap: 1.5rem; font-size: .84rem; color: var(--muted); flex-wrap: wrap; }
+.foot-legal button { min-height: 44px; margin-left: auto; }
+.foot-caption { font-size: .95rem; margin-top: .8rem; color: var(--muted); }
+@media (max-width: 767px) {
+  .mast-nav { display: none; }
+  .mast-actions { padding: 0; border: 0; }
+  .menu-trigger { display: inline-grid; }
+  .mast-inner { min-height: 4rem; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .foot-grid > div { grid-column: 1/-1; }
+  .foot-legal { gap: .6rem 1rem; }
+  .foot-legal button { margin: 0; }
+}
+@media print {
+  .site-mast, .site-footer, .skip-link, dialog { display: none !important; }
+  :root { color-scheme: light !important; }
 }

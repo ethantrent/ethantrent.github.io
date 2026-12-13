@@ -1,18 +1,20 @@
 import { publicProfile } from "./public-profile";
 
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://ethantrent.github.io";
+
 export const siteConfig = {
   ...publicProfile,
-  title: "Ethan Trent — Product work, software, and AI",
+  title: "Ethan Trent · Product, software, and life outside work",
   description:
-    "Ethan Trent works on Assistants & Search at Charles Schwab. Explore his software and product work, technical teaching, and path into product management.",
-  lastUpdated: "September 2026",
+    "Ethan Trent’s personal portfolio. Product work at Charles Schwab, software projects, experiments with AI, and life in Dallas–Fort Worth.",
+  lastUpdated: "December 2026",
   social: {
     linkedin: publicProfile.linkedin,
     github: publicProfile.github,
     twitter: "",
   },
   resumePath: "/Ethan_Trent_Resume.pdf",
-  resumeLabel: "Résumé — through summer 2026",
+  resumeLabel: "Download résumé (PDF)",
   askEthanApiUrl: "https://ask-ethan.neat-fang.workers.dev",
   profilePhoto: {
     primarySrc: "/Professional%20Photo.JPG",
@@ -36,7 +38,7 @@ export const siteConfig = {
   },
   pageIntros: {
     contact:
-      "I’m open to conversations about AI product work, developer platforms, and technical teaching. Send me a message here or email me directly.",
+      "I’d love to hear what you’re working on. I’m always up for exchanging ideas about product work, building software, and learning about AI.",
     projects:
       "Internal AI tools, a campus support prototype, product work with a founder, and a peer-learning community. Each account explains my contribution and the limits of its results.",
     writing:

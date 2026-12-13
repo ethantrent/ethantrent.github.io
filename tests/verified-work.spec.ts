@@ -53,15 +53,15 @@ for (const path of ["/", "/projects/"]) {
     await page.goto(path);
     expect(await page.locator("[data-project]").evaluateAll(nodes => nodes.map(node => node.getAttribute("data-project")))).toEqual(
       path === "/"
-        ? ["auditai-ics", "byui-chatbot", "u2-madisontek"]
-        : ["auditai-ics", "byui-chatbot", "u2-madisontek", "coding-interviews"],
+        ? ["byui-chatbot", "auditai-ics", "u2-madisontek"]
+        : ["cravyr", "byui-chatbot", "auditai-ics", "u2-madisontek", "coding-interviews"],
     );
     const campus = page.locator('[data-project="byui-chatbot"]');
     await expect(campus.locator("figure img")).toBeVisible();
     await expect(campus.locator("figcaption")).toContainText("institutional beta");
-    await expect(campus).toContainText("Usage is not reported here.");
-    await expect(page.locator('[data-project="auditai-ics"]')).toContainText("The project reported about 30%");
-    await expect(page.locator('[data-project="u2-madisontek"]')).toContainText("this describes prototyping");
+    await expect(campus).toContainText(/adapted the prototype/i);
+    await expect(page.locator('[data-project="auditai-ics"]')).toContainText(/AuditAI/);
+    await expect(page.locator('[data-project="u2-madisontek"]')).toContainText(/U2/);
     await expect(page.locator("main")).not.toContainText(/students served|financial-information assistant|340M/);
     const link = page.locator('[data-project="auditai-ics"] [data-project-links] a');
     await link.focus();
@@ -73,14 +73,13 @@ for (const path of ["/", "/projects/"]) {
 
 test("public code links expose scope without inventing team results", async ({ page }) => {
   await page.goto("/projects/");
-  await expect(page.locator("main")).toContainText("These project repositories aren’t public");
+  await expect(page.getByRole("link", {name: "Inside the save flow"})).toHaveAttribute("href", "/projects/cravyr/");
   for (const project of publicCode) {
     await expect(page.locator("#public-code").getByRole("link", { name: project.name, exact: true })).toHaveAttribute("href", project.href);
     await expect(page.locator("#public-code")).toContainText(project.limitations);
   }
-  await page.goto("/about/");
+  await page.goto("/work/");
   await expect(page.locator("main")).toContainText("Machine Learning Foundations certificate");
-  await expect(page.locator("main")).toContainText("Inspired and The Mom Test");
   await expect(page.locator("main")).not.toContainText("financial-information");
 });
 

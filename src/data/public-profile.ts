@@ -1,11 +1,11 @@
-/** Personal facts retained through September 2026; headline is local editorial positioning. */
+/** Personal facts reviewed in December 2026; headline is local editorial positioning. */
 export const publicProfile = {
   name: "Ethan Trent",
   role: "Specialist, Digital Product Management",
   company: "Charles Schwab",
   team: "Assistants & Search",
   currentSince: "June 2026",
-  location: "Dallas, TX",
+  location: "Dallas–Fort Worth, Texas",
   availability:
     "Currently at Schwab and open to relevant professional conversations.",
   headline:

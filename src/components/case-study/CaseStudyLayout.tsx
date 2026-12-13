@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import "@/app/projects/collection.css";
 import Link from "next/link";
 import type { Project } from "@/types";
 import type { CaseSection } from "@/data/case-studies";
@@ -12,39 +14,16 @@ export function CaseStudyLayout({
   sections: CaseSection[];
 }) {
   return (
-    <div className="shell pb-14">
-      <header className="page-head border-b border-hairline">
-        <Link href="/projects/" className="text-link">
-          All work
-        </Link>
-        <p className="eyebrow mt-6">
-          {project.category} · {project.year}
-        </p>
-        <h1 className="editorial-title mt-4">{project.name}</h1>
-        <p className="mt-5 max-w-3xl text-xl leading-relaxed text-fg-muted">
-          {project.problem}
-        </p>
-        <dl className="mt-9 grid gap-x-10 gap-y-6 text-sm md:grid-cols-2">
-          <div>
-            <dt className="eyebrow">My role</dt>
-            <dd className="mt-2 leading-relaxed">{project.role}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Project status</dt>
-            <dd className="mt-2 leading-relaxed">{project.status}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Central decision</dt>
-            <dd className="mt-2 leading-relaxed text-fg-muted">
-              {project.decision}
-            </dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Result</dt>
-            <dd className="mt-2 leading-relaxed text-fg-muted">
-              {project.outcome}
-            </dd>
-          </div>
+    <div className="shell case-sheet">
+      <header className="case-head">
+        <Link href="/projects/" className="collection-link"><ArrowLeft aria-hidden="true" size={16} /> All projects</Link>
+        <p className="collection-meta case-category">{project.category} · {project.year}</p>
+        <h1>{project.name}</h1>
+        <p className="case-deck">{project.problem}</p>
+        <dl className="case-facts">
+          <div><dt>My role</dt><dd>{project.role}</dd></div>
+          <div><dt>Project status</dt><dd>{project.status}</dd></div>
+          <div><dt>Central decision</dt><dd>{project.decision}</dd></div>
         </dl>
       </header>
       <div className="relative grid gap-10 pt-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
@@ -67,7 +46,7 @@ export function CaseStudyLayout({
               ))}
               <h2
                 id={`${s.id}-title`}
-                className="font-display mb-5 text-2xl md:text-[28px]"
+                className="case-chapter-title"
               >
                 {s.title}
               </h2>
@@ -101,7 +80,7 @@ export function CaseStudyLayout({
           ))}
           <footer className="flex flex-wrap gap-x-8 border-t border-hairline pt-7">
             <Link href="/projects/" className="text-link">
-              All work
+              All projects <ArrowRight aria-hidden="true" size={16} />
             </Link>
             <Link href="/contact/" className="text-link">
               Contact me

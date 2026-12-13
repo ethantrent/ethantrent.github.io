@@ -42,8 +42,8 @@ test("intro contact link and input readability", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/");
   const intro = page.locator('section[aria-labelledby="home-title"]');
-  await expect(intro.getByRole("link")).toHaveText(["Explore my work", "About me", "Contact"]);
-  const contact = intro.getByRole("link", { name: "Contact", exact: true });
+  await expect(intro.getByRole("link")).toHaveText(["Explore my work", "GitHub", "LinkedIn", "Résumé"]);
+  const contact = page.getByRole("navigation", { name: "Connect" }).getByRole("link", {name: "Get in touch"});
   expect((await contact.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await contact.focus();
   await page.keyboard.press("Enter");
@@ -79,7 +79,7 @@ test("320px enlarged text preserves navigation and contact access", async ({ pag
   const projectLinks = page.locator('[data-project="auditai-ics"] [data-project-links] a');
   await expect(projectLinks).toHaveCount(1);
   for (const link of await projectLinks.all()) await keyboardReachable(link);
-  const introContact = page.locator('section[aria-labelledby="home-title"]').getByRole("link", { name: "Contact", exact: true });
+  const introContact = page.getByRole("navigation", {name: "Connect"}).getByRole("link", {name: "Get in touch"});
   await keyboardReachable(introContact);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/contact\/$/);

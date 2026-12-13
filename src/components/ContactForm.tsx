@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { CheckCircle2, Mail } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -17,7 +16,6 @@ const fieldClassName =
  * Direct contact links remain available when the form is unavailable.
  */
 export function ContactForm() {
-  const reduceMotion = useReducedMotion();
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -55,13 +53,12 @@ export function ContactForm() {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14 lg:items-start">
       <div>
-        {status === "success" ? (
-          <motion.div
+        {!action ? (
+          <p className="prose-copy">Email is the easiest way to reach me. <a href={mailtoHref}>Write to me</a> and I’ll get back to you.</p>
+        ) : status === "success" ? (
+          <div
             role="status"
             aria-live="polite"
-            initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
             className="rounded-xl border border-hairline bg-surface px-6 py-8 md:px-8 md:py-10"
           >
             <div className="flex items-start gap-3">
@@ -92,7 +89,7 @@ export function ContactForm() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         ) : (
           <form
             action={action || undefined}
@@ -206,7 +203,7 @@ export function ContactForm() {
                 role="alert"
                 className="rounded-lg border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-fg"
               >
-                <p className="font-medium text-red-800">
+                <p className="font-medium text-[var(--error)]">
                   Couldn’t send the form.
                 </p>
                 <p className="mt-1 text-muted">
