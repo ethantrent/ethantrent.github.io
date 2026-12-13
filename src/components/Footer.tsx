@@ -1,4 +1,5 @@
 "use client";
+import { NewTabLink } from "@/components/NewTabLink";
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { openAskEthan } from "@/lib/askEthan";
@@ -17,8 +18,8 @@ export function Footer() {
         </nav>
         <nav aria-label="Connect">
           <Link href="/contact/">Get in touch</Link>
-          <a href={siteConfig.social.linkedin}>LinkedIn</a><a href={siteConfig.social.github}>GitHub</a>
-          <a href="https://trentet.com/">TrentET</a>
+          <NewTabLink href={siteConfig.social.linkedin}>LinkedIn</NewTabLink><NewTabLink href={siteConfig.social.github}>GitHub</NewTabLink>
+          <NewTabLink href="https://trentet.com/">TrentET</NewTabLink>
         </nav>
       </div>
       <div className="foot-legal">

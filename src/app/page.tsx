@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,8 +67,8 @@ function HomeHero() {
           Explore my work <ArrowDown size={16} aria-hidden="true" />
         </a>
         <div className={styles.socials}>
-          <a href={siteConfig.social.github}>GitHub <ArrowUpRight aria-hidden="true" /></a>
-          <a href={siteConfig.social.linkedin}>LinkedIn <ArrowUpRight aria-hidden="true" /></a>
+          <NewTabLink href={siteConfig.social.github}>GitHub <ArrowUpRight aria-hidden="true" /></NewTabLink>
+          <NewTabLink href={siteConfig.social.linkedin}>LinkedIn <ArrowUpRight aria-hidden="true" /></NewTabLink>
           <Link href="/resume/">Résumé <ArrowRight aria-hidden="true" /></Link>
         </div>
       </div>

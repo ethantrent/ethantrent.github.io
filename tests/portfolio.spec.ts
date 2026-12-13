@@ -38,6 +38,12 @@ for (const path of routes) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
+    const invalidOutboundLinks = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="https://"], a[href^="http://"]'))
+        .filter(link => link.target !== "_blank" || !link.relList.contains("noopener"))
+        .map(link => link.href),
+    );
+    expect(invalidOutboundLinks).toEqual([]);
     // Scroll to load every lazy image before inspecting it.
     for (const img of await page.locator("img:visible").all()) {
       await img.scrollIntoViewIfNeeded();

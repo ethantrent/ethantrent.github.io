@@ -1,4 +1,5 @@
 "use client";
+import { NewTabLink } from "@/components/NewTabLink";
 import { useEffect, useRef, useState } from "react";
 import { containDialogFocus, dismissOnBackdrop } from "@/lib/dialog";
 import Link from "next/link";
@@ -189,12 +190,12 @@ export function AskEthanWidget() {
           >
             Email Ethan
           </a>
-          <a
+          <NewTabLink
             href={siteConfig.social.linkedin}
             className="inline-flex min-h-11 items-center underline underline-offset-4"
           >
             LinkedIn
-          </a>
+          </NewTabLink>
           <Link
             href="/privacy/"
             onClick={() => dialog.current?.close()}

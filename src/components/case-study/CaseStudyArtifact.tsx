@@ -1,5 +1,6 @@
 "use client";
 
+import { NewTabLink } from "@/components/NewTabLink";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { X } from "lucide-react";
@@ -45,6 +46,8 @@ export function CaseStudyArtifact({ artifact }: { artifact: Artifact }) {
       <a
         ref={trigger}
         href={src}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={`View image: ${artifact.alt}`}
         aria-controls={id}
         className="project-visual block"
@@ -76,9 +79,9 @@ export function CaseStudyArtifact({ artifact }: { artifact: Artifact }) {
       </a>
       <figcaption className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
         {artifact.caption}{" "}
-        <a className="underline underline-offset-4" href={src}>
+        <NewTabLink className="underline underline-offset-4" href={src}>
           Open original image
-        </a>
+        </NewTabLink>
       </figcaption>
       <dialog
         ref={dialog}
@@ -149,9 +152,9 @@ export function CaseStudyArtifact({ artifact }: { artifact: Artifact }) {
           </div>
           <div className="shrink-0 text-sm leading-relaxed text-muted">
             <p id={`${id}-caption`}>{artifact.caption}</p>
-            <a className="text-link" href={src}>
+            <NewTabLink className="text-link" href={src}>
               Open original image
-            </a>
+            </NewTabLink>
           </div>
         </div>
       </dialog>

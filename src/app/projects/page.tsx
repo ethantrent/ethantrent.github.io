@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -70,7 +71,7 @@ export default function ProjectsPage() {
         <div className="collection-divider"><h2 id="public-code-heading">Explore the code</h2><Link className="collection-link" href="/lab/">Visit the Lab <ArrowRight aria-hidden="true" size={16}/></Link></div>
         {publicCode.map((project) => (
           <div className="code-item" key={project.id}>
-            <h3><a className="collection-link" href={project.href}>{project.name} <ArrowUpRight aria-hidden="true" size={14}/></a></h3>
+            <h3><NewTabLink className="collection-link" href={project.href}>{project.name} <ArrowUpRight aria-hidden="true" size={14}/></NewTabLink></h3>
             <div><p>{project.description}</p><p className="code-limits">{project.limitations}</p></div>
           </div>
         ))}

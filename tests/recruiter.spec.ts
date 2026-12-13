@@ -177,11 +177,14 @@ test("artifact and contents links work without JavaScript", async ({
       .click();
     await expect(page).toHaveURL(/#decisions$/);
     await page.getByRole("link", { name: /^View image:.*Pell Grants/ }).focus();
+    const newTab = context.waitForEvent("page");
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(
-      /\/artifacts\/byui-support-agent-interaction.png$/,
+    const imagePage = await newTab;
+    await expect(imagePage).toHaveURL(
+      /\/artifacts\/byui-support-agent-interaction\.png$/,
     );
-    await expect(page.locator("img")).toHaveJSProperty("naturalWidth", 3024);
+    await expect(imagePage.locator("img")).toHaveJSProperty("naturalWidth", 3024);
+    await expect(page).toHaveURL(`${baseURL}/projects/byui-chatbot/#decisions`);
   } finally {
     await context.close();
   }

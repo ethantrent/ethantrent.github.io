@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectHeading } from "@/components/ProjectHeading";
@@ -97,9 +98,9 @@ export function ProjectFeature({
             </Link>
           )}
           {media.kind === "logo" && project.externalHref ? (
-            <a href={project.externalHref} className="text-link">
+            <NewTabLink href={project.externalHref} className="text-link">
               {project.externalCtaLabel}
-            </a>
+            </NewTabLink>
           ) : null}
         </div>
       </div>

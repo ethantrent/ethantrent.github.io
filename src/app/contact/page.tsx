@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -45,9 +46,9 @@ export default function ContactPage() {
           <a href={`mailto:${siteConfig.email}`} className="text-link">
             {siteConfig.email}
           </a>
-          <a href={siteConfig.social.linkedin} className="text-link">
+          <NewTabLink href={siteConfig.social.linkedin} className="text-link">
             LinkedIn
-          </a>
+          </NewTabLink>
         </nav>
       </header>
 

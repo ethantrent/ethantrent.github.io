@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import type { Metadata } from "next";
 import { ArrowDownToLine } from "lucide-react";
 import { experience } from "@/data/experience";
@@ -24,8 +25,8 @@ export default function ResumePage() {
         <p className="resume-location">Dallas–Fort Worth, Texas</p>
         <div className="resume-contact">
           <a href={`mailto:${publicProfile.email}`}>{publicProfile.email}</a>
-          <a href={publicProfile.github}>github.com/ethantrent</a>
-          <a href={publicProfile.linkedin}>linkedin.com/in/ethantrent</a>
+          <NewTabLink href={publicProfile.github}>github.com/ethantrent</NewTabLink>
+          <NewTabLink href={publicProfile.linkedin}>linkedin.com/in/ethantrent</NewTabLink>
         </div>
         <a href={publicPath("/Ethan_Trent_Resume.pdf")} download className="text-link resume-download">
           <ArrowDownToLine aria-hidden="true" size={17} /> Download résumé (PDF)

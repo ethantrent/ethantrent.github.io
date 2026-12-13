@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import "@/app/projects/collection.css";
 import Link from "next/link";
@@ -72,9 +73,9 @@ export function CaseStudyLayout({
                 <CaseStudyArtifact key={a.src} artifact={a} />
               ))}
               {s.id === "results" && project.externalHref ? (
-                <a href={project.externalHref} className="text-link mt-5">
+                <NewTabLink href={project.externalHref} className="text-link mt-5">
                   {project.externalCtaLabel}
-                </a>
+                </NewTabLink>
               ) : null}
             </section>
           ))}

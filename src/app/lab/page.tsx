@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -27,14 +28,14 @@ export default function LabPage() {
             <h2>{entry.title}</h2>
             <p>{entry.body}</p><p>{entry.finding}</p>
             {(entry.demo || entry.source) && <div className="lab-links">
-              {entry.demo && <a className="collection-link" href={entry.demo}>Open the demo <ArrowUpRight aria-hidden="true" size={15}/></a>}
-              {entry.source && <a className="collection-link" href={entry.source}>Explore the code <ArrowUpRight aria-hidden="true" size={15}/></a>}
+              {entry.demo && <NewTabLink className="collection-link" href={entry.demo}>Open the demo <ArrowUpRight aria-hidden="true" size={15}/></NewTabLink>}
+              {entry.source && <NewTabLink className="collection-link" href={entry.source}>Explore the code <ArrowUpRight aria-hidden="true" size={15}/></NewTabLink>}
             </div>}
           </div>
           <figure className="lab-visual">
-            <a href={publicPath(entry.visual.src)} aria-label={`Open the full-size image for ${entry.title}`}>
+            <NewTabLink href={publicPath(entry.visual.src)} aria-label={`Open the full-size image for ${entry.title}`}>
               <Image loading={index === 0 ? "eager" : "lazy"} src={publicPath(entry.visual.src)} alt={entry.visual.alt} width={entry.visual.width} height={entry.visual.height} sizes="(max-width: 760px) 100vw, 600px" />
-            </a>
+            </NewTabLink>
             <figcaption>{entry.visual.caption}</figcaption>
           </figure>
         </article>

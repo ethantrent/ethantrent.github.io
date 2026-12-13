@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -25,7 +26,7 @@ export default function LifePage() {
             <h2>{chapter.title}</h2>
             <div className="person-prose">
               {chapter.paragraphs.map((p) => <p key={p}>{p}</p>)}
-              {"link" in chapter && <a className="text-link" href={chapter.link.href}>{chapter.link.label} <ArrowUpRight /></a>}
+              {"link" in chapter && <NewTabLink className="text-link" href={chapter.link.href}>{chapter.link.label} <ArrowUpRight /></NewTabLink>}
             </div>
           </section>
         ))}

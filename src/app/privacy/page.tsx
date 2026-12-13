@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
@@ -30,14 +31,12 @@ export default function PrivacyPage() {
       <p className="mt-3 text-sm leading-relaxed text-muted">
         If you submit the contact form, your name, email, company, and message
         are sent to{" "}
-        <a
+        <NewTabLink
           href="https://formspree.io/legal/privacy-policy/"
-          target="_blank"
-          rel="noopener noreferrer"
           className="font-medium text-accent hover:underline"
         >
           Formspree
-        </a>{" "}
+        </NewTabLink>{" "}
         so I can reply. Formspree processes that submission under their privacy
         policy. I use the information only to respond to your inquiry and do not
         sell it.
@@ -66,14 +65,12 @@ export default function PrivacyPage() {
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">
         GitHub may collect standard server logs when you visit the site. See{" "}
-        <a
+        <NewTabLink
           href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement"
-          target="_blank"
-          rel="noopener noreferrer"
           className="font-medium text-accent hover:underline"
         >
           GitHub’s privacy statement
-        </a>
+        </NewTabLink>
         .
       </p>
       <p className="mt-8 text-sm text-muted">

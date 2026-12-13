@@ -1,5 +1,6 @@
 "use client";
 
+import { NewTabLink } from "@/components/NewTabLink";
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Mail } from "lucide-react";
@@ -255,15 +256,13 @@ export function ContactForm() {
           <p className="text-[13px] font-medium text-muted">Social</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {siteConfig.social.github ? (
-              <a
+              <NewTabLink
                 href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-surface px-4 text-sm font-medium text-fg-muted transition duration-200 hover:border-hairline-strong hover:bg-surface-2 hover:text-fg"
               >
                 <FaGithub className="h-4 w-4 shrink-0" aria-hidden />
                 GitHub
-              </a>
+              </NewTabLink>
             ) : null}
           </div>
         </div>

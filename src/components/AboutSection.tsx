@@ -1,3 +1,4 @@
+import { NewTabLink } from "@/components/NewTabLink";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { aboutChapters } from "@/data/personal";
@@ -16,7 +17,7 @@ export function AboutSection() {
           <p className="person-deck">Today I live in the Dallas–Fort Worth area, work in product management, and still make time for games and the gym.</p>
           <div className="person-links">
             <Link href="/life/" className="text-link">Life outside work <ArrowRight /></Link>
-            <a href={publicProfile.linkedin} className="text-link">LinkedIn <ArrowUpRight /></a>
+            <NewTabLink href={publicProfile.linkedin} className="text-link">LinkedIn <ArrowUpRight /></NewTabLink>
           </div>
         </div>
         <figure className="about-portrait">
