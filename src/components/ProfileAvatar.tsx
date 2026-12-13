@@ -15,7 +15,7 @@ type Props = {
 };
 
 /**
- * Profile image from /public. Tries professional headshot first, falls back to mark SVG on error.
+ * Profile image from /public. Tries the selected portrait first, falls back to mark SVG on error.
  */
 export function ProfileAvatar({
   alt = "Ethan Trent",
@@ -26,7 +26,7 @@ export function ProfileAvatar({
 }: Props) {
   const { primarySrc, fallbackSrc } = siteConfig.profilePhoto;
   const [src, setSrc] = useState<string>(
-    variant === "intro" ? "/portraits/ethan-288.webp" : primarySrc,
+    variant === "intro" ? "/portraits/trentet-288.webp" : primarySrc,
   );
 
   const onError = useCallback(() => {
@@ -39,7 +39,7 @@ export function ProfileAvatar({
       src={publicPath(src)}
       srcSet={
         variant === "intro" && src !== fallbackSrc
-          ? `${publicPath("/portraits/ethan-128.webp")} 128w, ${publicPath("/portraits/ethan-288.webp")} 288w, ${publicPath("/portraits/ethan-432.webp")} 432w`
+          ? `${publicPath("/portraits/trentet-128.webp")} 128w, ${publicPath("/portraits/trentet-288.webp")} 288w, ${publicPath("/portraits/trentet-432.webp")} 432w`
           : undefined
       }
       sizes={variant === "intro" ? "(min-width: 768px) 144px, 64px" : undefined}

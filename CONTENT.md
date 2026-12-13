@@ -1,6 +1,6 @@
 # Public content inventory
 
-Reviewed with Ethan’s December 12, 2026 brief and his choices during discovery. The homepage leads with his gaming PC and professional product work. Life starts with existing stories, and the new public résumé uses verified facts. Newly written copy is ready for his branch review.
+Reviewed with Ethan’s December 12, 2026 brief, his choices during discovery, and his December 13 portrait selection. The homepage leads with his gaming PC and professional product work. Life starts with existing stories, and the new public résumé uses verified facts. Newly written copy is ready for his branch review.
 
 | Material | Content source | Publication decision |
 | --- | --- | --- |
@@ -20,12 +20,13 @@ Reviewed with Ethan’s December 12, 2026 brief and his choices during discovery
 - Ethan authored the campus support prototype and its requirements. BYU–Idaho adapted and integrated it. The two real screenshots depict its login-required institutional beta. Public usage figures are unavailable. [Case records](https://github.com/ethantrent/ethantrent.github.io/blob/main/src/data/case-studies.ts)
 - AuditAI’s six agents and scoped improvements are reported project outcomes. Ethan’s contribution covered discovery, coordination and rollout. U2’s faster cycles describe prototyping. Preserve those distinctions when editing headlines or excerpts. [Approved project descriptions](https://github.com/ethantrent/ethantrent.github.io/blob/main/src/data/projects.ts)
 - Cravyr’s public code supports the independent case. ProfScore remains a qualified repository link. The Swytch team has since published notebooks, evaluations and a prototype. Describe these as team artifacts. SmallBizInventory and NFL classification remain outside the first selection. The latter documents retrospective-data limitations. [Cravyr](https://github.com/ethantrent/cravyr) · [ProfScore](https://github.com/ethantrent/ProfScore) · [Swytch team repository](https://github.com/Break-Through-Tech/Swytch-2C-predicting-job-satisfaction-from-person-job-fit/tree/fe696f9ea5718757d319c1cde11fa3d0e5fd88ca) · [SmallBizInventory](https://github.com/ethantrent/SmallBizInventory) · [NFL project](https://github.com/ethantrent/nfl-predict)
-- The authentic portfolio portrait comes from the existing high-resolution professional photograph. The homepage uses local responsive WebP derivatives. The Lab uses the saved Connect Four training figure and a December 12 capture of Riverbend’s public demo before signup. The optimized training figure derives from the source file at commit `287336e6`. The GitHub repository returned 404 in the final check, so the published entry links to the local figure only. [Saved training figure](public/artifacts/connect-four-training.webp) · [Riverbend demo](https://ethantrent.github.io/riverbend-volunteer-demo/)
+- Ethan selected the full-size profile photograph from his creator site for the portfolio. The 1254 × 1254 WebP is the source for local responsive copies. [Selected creator-site portrait](https://trentet.com/images/trentet-portrait.webp)
+- The Lab uses the saved Connect Four training figure and a December 12 capture of Riverbend’s public demo before signup. The optimized training figure derives from the source file at commit `287336e6`. The GitHub repository returned 404 in the final check, so the published entry links to the local figure only. [Saved training figure](public/artifacts/connect-four-training.webp) · [Riverbend demo](https://ethantrent.github.io/riverbend-volunteer-demo/)
 - The public creator biography supports the Twitch and training material. Gallery photos, testimonials, family details and private creator materials require separate owner input. [TrentET](https://trentet.com/)
 
 ## Requested material, in priority order
 
-1. Review the public role wording and the one-page résumé. Confirm whether there is a newer professional experience you want to share.
+1. Ethan plans to supply an updated résumé, additional experiences and changes to the Lab. The current résumé, Work entries and Lab descriptions reflect the material already reviewed. Revise them when he supplies the new material.
 2. Supply two to four candid images suitable for public display. Include a short caption, the context you want shared and permission from the photographer and anyone identifiable.
 3. Share one specific esports, streaming, or community memory in your own words. A moment, a decision you made and what happened afterward are enough for a Life chapter.
 4. For Uses, send the tools you actually use and a sentence about each. A build or desk photograph is optional.

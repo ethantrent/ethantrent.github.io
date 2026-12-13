@@ -20,7 +20,7 @@ const person = {
   "@id": siteUrl + "/#ethan-trent",
   name: publicProfile.name,
   url: siteUrl + "/",
-  image: siteUrl + "/portraits/ethan-704.webp",
+  image: siteUrl + siteConfig.profilePhoto.primarySrc,
   jobTitle: publicProfile.role,
   worksFor: { "@type": "Organization", name: publicProfile.company },
   alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
@@ -29,7 +29,7 @@ const person = {
 
 function HomeHero() {
   const portraitSourceSet = [288, 432, 704, 960]
-    .map((width) => `${publicPath(`/portraits/ethan-${width}.webp`)} ${width}w`)
+    .map((width) => `${publicPath(`/portraits/trentet-${width}.webp`)} ${width}w`)
     .join(", ");
 
   return (
@@ -50,10 +50,10 @@ function HomeHero() {
               sizes="(max-width: 640px) 45vw, (max-width: 1000px) 31vw, 325px"
             />
             <Image
-              src={publicPath("/portraits/ethan-704.webp")}
-              alt="Ethan smiling in a blue shirt"
+              src={publicPath("/portraits/trentet-704.webp")}
+              alt={siteConfig.profilePhoto.alt}
               width={704}
-              height={986}
+              height={704}
               fetchPriority="high"
               loading="eager"
               className={styles.photo}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { aboutChapters } from "@/data/personal";
 import { publicProfile } from "@/data/public-profile";
+import { siteConfig } from "@/data/site";
 import { publicPath } from "@/lib/publicPath";
 import "./PersonalPages.css";
 
@@ -21,10 +22,10 @@ export function AboutSection() {
         <figure className="about-portrait">
           {/* Static Pages export uses pre-sized portrait files in place of an image server. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={publicPath("/portraits/ethan-432.webp")}
-            srcSet={`${publicPath("/portraits/ethan-288.webp")} 288w, ${publicPath("/portraits/ethan-432.webp")} 432w`}
-            sizes="(max-width: 719px) 232px, 320px" width="432" height="606"
-            fetchPriority="high" decoding="async" alt="Ethan Trent" />
+          <img src={publicPath("/portraits/trentet-432.webp")}
+            srcSet={`${publicPath("/portraits/trentet-288.webp")} 288w, ${publicPath("/portraits/trentet-432.webp")} 432w, ${publicPath("/portraits/trentet-704.webp")} 704w`}
+            sizes="(max-width: 719px) 232px, 320px" width="432" height="432"
+            fetchPriority="high" decoding="async" alt={siteConfig.profilePhoto.alt} />
         </figure>
       </header>
       <div className="person-series">

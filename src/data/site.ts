@@ -17,7 +17,8 @@ export const siteConfig = {
   resumeLabel: "Download résumé (PDF)",
   askEthanApiUrl: "https://ask-ethan.neat-fang.workers.dev",
   profilePhoto: {
-    primarySrc: "/Professional%20Photo.JPG",
+    primarySrc: "/portraits/trentet-960.webp",
+    alt: "Ethan Trent smiling and looking to the side",
     fallbackSrc: "/profile-mark.svg",
   },
   seoPages: {
