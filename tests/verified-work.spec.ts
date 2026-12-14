@@ -83,6 +83,18 @@ test("public code links expose scope without inventing team results", async ({ p
   await expect(page.locator("main")).not.toContainText("financial-information");
 });
 
+test("the earned certificate appears separately from employment", async ({ page }) => {
+  for (const route of ["/about/", "/work/", "/experience/", "/resume/"]) {
+    await page.goto(route);
+    const main = page.locator("main");
+    await expect(main).toContainText("Machine Learning Foundations certificate");
+    await expect(main).toContainText("Cornell Tech × Break Through Tech");
+    await expect(main).not.toContainText(/AI Fellow|April 2027/i);
+  }
+  const education = page.locator("section.resume-group").filter({ has: page.getByRole("heading", { name: "Education" }) });
+  await expect(education).toContainText("Machine Learning Foundations certificate");
+});
+
 test("navigation, metadata and sitemap exclude unsupported case accounts", async ({ page, request }) => {
   expect(projects.every(p => p.contentStatus === "verified")).toBe(true);
   const sitemap = await request.get("/sitemap.xml");

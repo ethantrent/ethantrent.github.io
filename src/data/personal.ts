@@ -1,3 +1,5 @@
+import { machineLearningCredential } from "./public-profile";
+
 export const education = {
   school: "Brigham Young University–Idaho",
   degree: "B.S. in Software Engineering",
@@ -23,7 +25,7 @@ export const aboutChapters = [
     title: "The next set of questions",
     paragraphs: [
       "These days I work in product management at Charles Schwab. I’m especially curious about where an AI assistant is useful, how someone can judge the answer it gives them, and when it should offer a path to another person.",
-      "I’d like to keep working at the intersection of product and AI. That means learning more about the technology and getting better at asking the people using it what they actually need.",
+      `I earned the ${machineLearningCredential.name} through ${machineLearningCredential.issuer}. I’d like to keep working at the intersection of product and AI. That means learning more about the technology and getting better at asking the people using it what they actually need.`,
     ],
     link: { href: "/now/", label: "What I’m focused on now" },
   },

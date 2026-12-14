@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowDownToLine } from "lucide-react";
 import { experience } from "@/data/experience";
 import { education } from "@/data/personal";
-import { publicProfile } from "@/data/public-profile";
+import { machineLearningCredential, publicProfile } from "@/data/public-profile";
 import { publicPath } from "@/lib/publicPath";
 import "./resume.css";
 
@@ -59,7 +59,10 @@ export default function ResumePage() {
       </section>
       <section className="resume-group">
         <h2>Education</h2>
-        <div className="resume-entry"><h3>{education.school}</h3><p>{education.degree}</p></div>
+        <div className="resume-entries">
+          <div className="resume-entry"><h3>{education.school}</h3><p>{education.degree}</p></div>
+          <div className="resume-entry"><h3>{machineLearningCredential.name}</h3><p>{machineLearningCredential.issuer}</p></div>
+        </div>
       </section>
     </article>
   );

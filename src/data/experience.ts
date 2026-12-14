@@ -16,17 +16,6 @@ export const experience = [
     featuredCaseStudy: { href: "/projects/byui-chatbot/", label: "My campus support prototype" },
   },
   {
-    id: "cornell-fellow",
-    shortName: "Break Through Tech",
-    role: "AI Fellow",
-    company: "Cornell Tech × Break Through Tech",
-    dateRange: "May 2026 – April 2027 (scheduled)",
-    place: "Remote",
-    context: "The fellowship combines machine-learning coursework with an industry AI Studio challenge. I earned the Machine Learning Foundations certificate.",
-    detail: "Our AI Studio team’s challenge asks whether the fit between a person and a job helps explain job satisfaction. Working through questions like this is part of how I’m building my technical foundation for AI product work.",
-    bullets: [],
-  },
-  {
     id: "ics-pm",
     shortName: "ICS",
     role: "Project management intern",

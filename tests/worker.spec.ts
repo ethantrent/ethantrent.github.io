@@ -94,6 +94,7 @@ test("Worker shares facts with model and falls back on provider failure", async 
   expect(prompt).not.toContain("I built the citation-first assistant");
   expect(prompt).toContain("since June 2026");
   expect(prompt).toContain("Machine Learning Foundations certificate");
+  expect(prompt).not.toMatch(/AI Fellow|April 2027/i);
   expect(prompt).toContain("analysis notebooks and a prototype web application");
   expect(prompt).not.toContain("For technical AI product roles:");
   const fallback = await worker.fetch(request(), {

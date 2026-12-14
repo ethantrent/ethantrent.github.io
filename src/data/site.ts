@@ -25,7 +25,7 @@ export const siteConfig = {
     about:
       "About Ethan Trent: gaming, an interest in physical therapy, programming, and a career in product management.",
     experience:
-      "Ethan Trent’s experience at Charles Schwab, Cornell Tech × Break Through Tech, ICS, and MadisonTek.",
+      "Ethan Trent’s work at Charles Schwab, ICS, and MadisonTek, and his education and credentials.",
     projects:
       "AuditAI, the BYU–I Support Agent prototype, U2, and Coding Interviews: individual contributions and qualified outcomes, plus public code to explore.",
     skills:

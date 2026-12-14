@@ -1,4 +1,9 @@
 /** Personal facts reviewed in December 2026; headline is local editorial positioning. */
+export const machineLearningCredential = {
+  name: "Machine Learning Foundations certificate",
+  issuer: "Cornell Tech × Break Through Tech",
+} as const;
+
 export const publicProfile = {
   name: "Ethan Trent",
   role: "Specialist, Digital Product Management",
@@ -22,5 +27,5 @@ export const publicProfile = {
   interests:
     "AI assistants, search, evaluation, and how people work with software; gaming, fitness, and learning by building.",
   learning:
-    "AI Fellow with Cornell Tech × Break Through Tech; received the Machine Learning Foundations certificate. Completed reading Inspired and The Mom Test. Interested in product discovery, shared product goals, and understanding value, usability, feasibility, and business viability.",
+    `Earned the ${machineLearningCredential.name} through ${machineLearningCredential.issuer}. Completed reading Inspired and The Mom Test. Interested in product discovery, shared product goals, and understanding value, usability, feasibility, and business viability.`,
 } as const;
